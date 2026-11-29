@@ -15,8 +15,6 @@ export default function Navbar() {
   const root = useRef(null);
   const trigger = useRef(null);
   const path = useRoutePath();
-  const home = path === "/" || path === "/index.html";
-  const anchor = (id) => (home ? "#" + id : "/#" + id);
   useEffect(() => {
     function close(e) {
       if (e.type === "keydown" && e.key === "Escape") {
@@ -68,7 +66,7 @@ export default function Navbar() {
         className={mobile ? "uc-nav-open" : ""}
         aria-label="Main navigation"
       >
-        <a href={anchor("memory")}>Memory network</a>
+        <a href="https://memory.lighthouse.storage/">Memory network</a>
         {/* The links differ from the design drop: "How it works" is removed,
             Storage is moved up, and Contact us is added. */}
         <a href="/storage">Storage</a>
