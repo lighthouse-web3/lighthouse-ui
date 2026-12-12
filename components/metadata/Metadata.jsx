@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import React from "react";
 import Script from "next/script";
 import { SITE_URL } from "../../utils/Data/config";
+import { hideFilecoin } from "../../utils/featureFlags";
 
 /**
  * Every page used to fall back to the same default `url`, so every page shipped
@@ -26,7 +27,9 @@ function canonicalFromRouter(router) {
 
 function Metadata({
   title = "Lighthouse Web3 Storage",
-  description = "Lighthouse Storage provides scalable, decentralized data storage on IPFS with support for networks like Filecoin and Walrus for developers and enterprises.",
+  description = hideFilecoin
+    ? "Lighthouse Storage provides scalable, decentralized data storage on IPFS with support for networks like Walrus for developers and enterprises."
+    : "Lighthouse Storage provides scalable, decentralized data storage on IPFS with support for networks like Filecoin and Walrus for developers and enterprises.",
   keywords = "decentralized storage, IPFS, Filecoin, Walrus, Web3 storage, scalable data storage, enterprise storage, Lighthouse Web3",
   url,
   image = "https://gateway.lighthouse.storage/ipfs/Qmd7rR9EPKomhmoRUw2WB7FJAeSWAtC8c1nkKgGZL39LpB",

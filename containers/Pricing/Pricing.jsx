@@ -9,6 +9,7 @@ import {
   FilecoinAnnualPricing,
   WalrusMonthlyPricing,
 } from "../../utils/Data/SiteContent";
+import { hideFilecoin } from "../../utils/featureFlags";
 
 // Derived from the monthly plans so the teasers can't drift from SiteContent.
 const networkTeaser = (planList) => {
@@ -24,9 +25,10 @@ const networkTeaser = (planList) => {
 
 const NETWORKS = [
   {
+    // id stays "Filecoin" for the state logic below; only what visitors see changes.
     id: "Filecoin",
-    label: "Filecoin",
-    logo: "/icons/Filecoin_Circle.png",
+    label: hideFilecoin ? "IPFS" : "Filecoin",
+    logo: hideFilecoin ? "/icons/IPFS_Circle.png" : "/icons/Filecoin_Circle.png",
     teaser: networkTeaser(FilecoinMonthlyPricing),
   },
   {

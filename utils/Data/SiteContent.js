@@ -1,3 +1,5 @@
+import { hideFilecoin } from "../featureFlags";
+
 export const disclaimerText = "Turby NFT by Lighthouse is live, Mint Now !";
 
 export const LandingPageData = {
@@ -14,14 +16,18 @@ export const LandingPageData = {
       icon: "/featureIcon/feature_6.png",
       width: "6rem",
       title: "Long-term Storage to preserve your data",
-      subTitle: `Embrace long-term storage with IPFS and decentralized networks like Filecoin and Walrus.`,
+      subTitle: hideFilecoin
+        ? `Embrace long-term storage with IPFS and decentralized networks like Walrus.`
+        : `Embrace long-term storage with IPFS and decentralized networks like Filecoin and Walrus.`,
     },
     {
       icon: "/featureIcon/feature_5.png",
       width: "8rem",
 
       title: "Decentralized Storage Solutions for Your Files",
-      subTitle: `Harness the power of IPFS to securely store your files on decentralized networks like Filecoin and Walrus.`,
+      subTitle: hideFilecoin
+        ? `Harness the power of IPFS to securely store your files on decentralized networks like Walrus.`
+        : `Harness the power of IPFS to securely store your files on decentralized networks like Filecoin and Walrus.`,
     },
     {
       icon: "/featureIcon/feature_1.png",
@@ -108,8 +114,9 @@ export const LandingPageData = {
     {
       title: "WEB APPLICATION",
       subTitle: "Secure and Simplify Your File Storage and Sharing",
-      description:
-        "Log in to our web application and access your files with ease. Our app provides a user-friendly interface to store, retrieve, and share files on popular decentralized storage networks: IPFS, Filecoin, and Walrus.",
+      description: hideFilecoin
+        ? "Log in to our web application and access your files with ease. Our app provides a user-friendly interface to store, retrieve, and share files on popular decentralized storage networks: IPFS and Walrus."
+        : "Log in to our web application and access your files with ease. Our app provides a user-friendly interface to store, retrieve, and share files on popular decentralized storage networks: IPFS, Filecoin, and Walrus.",
       icon: "/suitsIcon/web_app.png",
       link: "https://files.lighthouse.storage/",
       buttonText: "Open App",
@@ -227,8 +234,9 @@ export const LandingPageData = {
     {
       attributes: {
         question: "Which storage providers and billing periods are available?",
-        answer:
-          "Lighthouse offers recurring plans on Filecoin and Walrus. Filecoin plans are available monthly or annually, while Walrus plans are currently billed monthly.",
+        answer: hideFilecoin
+          ? "Lighthouse offers recurring plans on IPFS and Walrus. IPFS plans are available monthly or annually, while Walrus plans are currently billed monthly."
+          : "Lighthouse offers recurring plans on Filecoin and Walrus. Filecoin plans are available monthly or annually, while Walrus plans are currently billed monthly.",
       },
     },
     {
@@ -244,8 +252,9 @@ export const LandingPageData = {
     {
       attributes: {
         question: "How long will data be stored on Lighthouse?",
-        answer:
-          "Your data remains stored while your Lighthouse plan is active and within the limits of the selected provider plan. Filecoin plans can be billed monthly or annually, and Walrus plans are currently billed monthly.",
+        answer: hideFilecoin
+          ? "Your data remains stored while your Lighthouse plan is active and within the limits of the selected provider plan. IPFS plans can be billed monthly or annually, and Walrus plans are currently billed monthly."
+          : "Your data remains stored while your Lighthouse plan is active and within the limits of the selected provider plan. Filecoin plans can be billed monthly or annually, and Walrus plans are currently billed monthly.",
       },
     },
     {
@@ -264,9 +273,12 @@ export const LandingPageData = {
     },
     {
       attributes: {
-        question: "How is it different from IPFS and Filecoin?",
-        answer:
-          "IPFS provides content addressing and peer-to-peer data distribution, while Filecoin adds paid storage deals on top of IPFS. Lighthouse simplifies that stack by giving you an app, SDK, CLI, gateways, billing, and optional add-ons for storing data on providers such as Filecoin and Walrus without managing storage deals directly.",
+        question: hideFilecoin
+          ? "How is it different from IPFS?"
+          : "How is it different from IPFS and Filecoin?",
+        answer: hideFilecoin
+          ? "IPFS provides content addressing and peer-to-peer data distribution, but nothing keeps your files available unless someone pins them. Lighthouse keeps your data pinned and gives you an app, SDK, CLI, gateways, billing, and optional add-ons for storing data on IPFS and Walrus without running your own nodes."
+          : "IPFS provides content addressing and peer-to-peer data distribution, while Filecoin adds paid storage deals on top of IPFS. Lighthouse simplifies that stack by giving you an app, SDK, CLI, gateways, billing, and optional add-ons for storing data on providers such as Filecoin and Walrus without managing storage deals directly.",
       },
     },
     {
@@ -350,7 +362,9 @@ export const LandingPageData = {
   Documentation: {
     title: "Lighthouse Documentation",
     subtitle:
-      "Lighthouse is a decentralized storage protocol built on IPFS with support for networks like Filecoin and Walrus.",
+      hideFilecoin
+        ? "Lighthouse is a decentralized storage protocol built on IPFS with support for networks like Walrus."
+        : "Lighthouse is a decentralized storage protocol built on IPFS with support for networks like Filecoin and Walrus.",
     bannerImage:
       "https://gateway.lighthouse.storage/ipfs/QmSdS3Zxk64vC28LhNy4jJrcYzD4ziqPB69UaR1ufNXib7",
     videURL: "",
@@ -951,6 +965,16 @@ export const WalrusMonthlyPricing = [
     ],
   },
 ];
+
+// Filecoin deprecation experiment: the IPFS plans list IPFS only, without the "Filecoin" (Storage Backup) row.
+if (hideFilecoin) {
+  for (const plans of [FilecoinMonthlyPricing, FilecoinAnnualPricing]) {
+    for (const plan of plans) {
+      // The free plan object is shared by both lists; filtering it twice is harmless.
+      plan.features = plan.features.filter((feature) => feature.title !== "Filecoin");
+    }
+  }
+}
 
 // Backwards-compatible aliases (Filecoin is the default network)
 export const MonthlyPricing = FilecoinMonthlyPricing;
